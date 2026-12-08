@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forensics Platform | Local Investigator Workspace</title>
+  {# Shared rules load before the view and narrow-pane overrides. #}
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/css/evidence.css">
+  <link rel="stylesheet" href="/static/css/workspace.css">
+  <link rel="stylesheet" href="/static/css/timeline.css">
+  <link rel="stylesheet" href="/static/css/records.css">
+</head>
+
+<body data-ai-provider="{{ 'openai' if cloud_ai else 'ollama' }}">
+  <a class="skip-link" href="#workspace-content">Skip to workspace</a>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>Forensics<span class="brand-sub">Local workspace</span></span>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="evidence">
+          <span>Evidence</span>
+        </button>
+        <button class="nav-item" data-view="timeline">
+          <span>Timeline</span>
+        </button>
+        <button class="nav-item" data-view="artifacts">
+          <span>Artifacts</span>
+        </button>
+        <button class="nav-item" data-view="pins">
+          <span>Pins</span> <span id="pin-count" class="nav-count" hidden></span>
+        </button>
+        <button class="nav-item" data-view="analysis">
+          <span>Findings</span> <span id="citation-count" class="nav-count" hidden></span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <details class="source-tree" open>
+        <summary>Data Sources</summary>
+        <div id="source-tree-items"></div>
+      </details>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="workspace-content" tabindex="-1">
+
+      <header class="topbar">
+        <div class="breadcrumb">
+          Workspace <span>/</span>
+          <strong id="current-view">Dashboard</strong>
+        </div>
+        <div class="topbar-actions">
+          <button class="primary" data-go="evidence" data-open-registration>Add evidence</button>
+
+        </div>
+      </header>
+
+      <div class="content">
+
+        {% include "investigation_review.html" %}
+        {% include "views/dashboard.html" %}
+        {% include "views/evidence.html" %}
+        {% include "views/timeline.html" %}
+        {% include "views/artifacts.html" %}
+        {% include "views/pins.html" %}
+        {% include "views/findings.html" %}
+        {% include "views/reports.html" %}
+
+      </div>
+    </main>
+  </div>
+
+  <dialog id="pin-dialog" aria-labelledby="pin-dialog-title" aria-describedby="pin-dialog-source">
+    <form id="pin-dialog-form">
+      <h2 id="pin-dialog-title">Save pin</h2>
+      <p id="pin-dialog-source" class="muted"></p>
+      <label for="pin-dialog-note">Note (optional)</label>
+      <textarea id="pin-dialog-note" rows="3" maxlength="4000"
+                placeholder="Why are you saving this?" autofocus></textarea>
+      <p id="pin-dialog-status" role="status" hidden></p>
+      <div class="action-group dialog-actions">
+        <button id="pin-dialog-cancel" type="button">Cancel</button>
+        <button id="pin-dialog-save" class="primary" type="submit">Save pin</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="app-notice" class="app-notice">
+    <span id="app-notice-message" role="status" aria-live="polite" aria-atomic="true"></span>
+    <button id="app-notice-action" type="button" hidden></button>
+  </div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

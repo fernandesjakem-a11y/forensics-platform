@@ -1,0 +1,51 @@
+<section class="view active" id="dashboard">
+
+  <div class="page-heading dashboard-heading">
+    <div>
+      <h1>Investigation overview</h1>
+    </div>
+    <button id="refresh-workspace">Refresh overview</button>
+  </div>
+  <div class="stats workspace-stats">
+    <button class="stat" data-go="evidence" data-open-inventory>
+      <span>Evidence items</span><strong id="stat-files">—</strong>
+    </button>
+    <button class="stat" data-go="timeline">
+      <span>Timeline events</span><strong id="overview-events">—</strong>
+    </button>
+    <button class="stat" data-go="analysis">
+      <span>Draft findings</span><strong id="overview-drafts">—</strong>
+    </button>
+    <button class="stat" data-go="reports">
+      <span>Approved findings</span><strong id="overview-approved">—</strong>
+    </button>
+  </div>
+  <section class="panel dashboard-sources" aria-labelledby="recent-source-heading">
+    <header class="panel-header">
+      <h2 id="recent-source-heading">Recently registered evidence</h2>
+      <button data-go="evidence" data-open-inventory>View inventory</button>
+    </header>
+    <ul id="recent-sources"></ul>
+    <p id="recent-source-status" class="muted" role="status">Loading evidence…</p>
+  </section>
+  <article class="panel dashboard-jobs" aria-labelledby="overview-jobs-title">
+    <header class="panel-header">
+      <h2 id="overview-jobs-title">Processing history</h2>
+      <span id="overview-active-jobs" class="muted"></span>
+    </header>
+    <p id="overview-status" class="muted" role="status">Loading recent jobs…</p>
+    <div class="table-container" id="overview-job-list" hidden>
+      <table role="table" aria-labelledby="overview-jobs-title">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Evidence</th>
+            <th scope="col" role="columnheader">Status</th>
+            <th scope="col" role="columnheader">Submitted</th>
+            <th scope="col" role="columnheader">Open</th>
+          </tr>
+        </thead>
+        <tbody id="overview-jobs" role="rowgroup"></tbody>
+      </table>
+    </div>
+  </article>
+</section>

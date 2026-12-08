@@ -1,0 +1,40 @@
+<section class="view" id="artifacts">
+
+  <header class="page-heading"><h1>Extracted artifacts</h1></header>
+
+  <article class="panel">
+    <div class="artifact-filters">
+      <label>Evidence
+        <select id="artifact-evidence"><option value="">Unlinked events</option></select>
+      </label>
+      <label>Filter source paths
+        <input id="artifact-source-search" type="search" placeholder="Filename or folder">
+      </label>
+      <label>Source path
+        <select id="artifact-source"></select>
+      </label>
+      <label>Search records
+        <input id="artifact-search" type="search" placeholder="Key or value">
+      </label>
+      <button id="clear-artifact-filters">Clear filters</button>
+    </div>
+    <div class="inline-actions" id="pinned-artifact-actions" hidden>
+      <button id="show-full-artifact-source">Show full source</button>
+    </div>
+    <p id="artifact-status" role="status" class="muted"></p>
+    <pre id="artifact-provenance" class="event-json" hidden></pre>
+    <div id="artifact-source-events" class="source-references"></div>
+    <div class="table-container record-list">
+      <table role="table" aria-label="Artifact records">
+        <thead><tr><th scope="col">Key or setting</th><th scope="col">Parsed fields</th><th scope="col">Reference</th></tr></thead>
+        <tbody id="artifact-rows"></tbody>
+      </table>
+    </div>
+    <div class="toolbar timeline-pagination" aria-label="Artifact pagination">
+      <button id="artifact-prev" disabled>Previous</button>
+      <span id="artifact-page"></span>
+      <button id="artifact-next" disabled>Next</button>
+    </div>
+  </article>
+
+</section>

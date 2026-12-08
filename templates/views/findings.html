@@ -1,0 +1,31 @@
+<section class="view" id="analysis">
+
+  <div class="page-heading"><h1>Findings</h1><button id="jump-saved-findings">Browse saved findings</button></div>
+  <article class="panel">
+    <h2 id="finding-editor-title">New finding</h2>
+    <form id="finding-form" class="finding-form">
+      <label>Title <input name="title" maxlength="200" required></label>
+      <label>Observation <textarea name="observation" rows="5" maxlength="12000" required></textarea></label>
+      <label>Hypothesis (optional) <textarea name="hypothesis" rows="3" maxlength="12000"></textarea></label>
+      <h3>Selected sources</h3>
+      <p class="muted">Use Cite beside a file, artifact, or event to add it here.</p>
+      {% if cloud_ai %}<p class="muted">Draft with OpenAI sends the selected source metadata and event excerpts to the OpenAI API.</p>{% endif %}
+      <ul id="finding-citations" class="citation-list"></ul>
+      <div class="toolbar">
+        <button type="submit" class="primary">Save draft</button>
+        <button type="button" id="generate-finding" hidden>{{ 'Draft with OpenAI' if cloud_ai else 'Draft with local AI' }}</button>
+        <button type="button" id="clear-finding">New finding</button>
+      </div>
+      <p id="finding-status" role="status"></p>
+    </form>
+  </article>
+  <article class="panel">
+    <h2>Saved findings</h2>
+    <label class="list-search" for="finding-search">Search saved findings
+      <input id="finding-search" type="search" placeholder="Title, text, or cited source">
+    </label>
+    <p id="finding-search-status" class="muted" role="status"></p>
+    <div id="saved-findings"></div>
+  </article>
+
+</section>

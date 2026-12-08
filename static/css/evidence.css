@@ -1,0 +1,236 @@
+/* Evidence management, file previews, and processing status. */
+
+/* -------------------- PLASO PROCESSING -------------------- */
+
+.processing-status {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.processing-success {
+    color: var(--success);
+}
+
+.processing-error {
+    color: var(--danger);
+}
+
+.evidence-inventory button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+@media (max-width: 700px) {
+    .timeline-pagination {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+#local-image-paths {
+    display: block;
+    width: 100%;
+    margin: 6px 0 12px;
+    padding: 10px;
+    resize: vertical;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font: inherit;
+}
+
+/* Evidence workspace */
+
+.source-tree {
+    min-height: 0;
+    overflow: auto;
+    margin: 14px 0;
+    border-top: 1px solid var(--border);
+    padding: 12px 0;
+}
+
+.source-tree summary,
+.evidence-registration > summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.source-tree summary {
+    padding: 5px 8px;
+}
+
+#source-tree-items details {
+    margin-left: 12px;
+    font-size: 13px;
+}
+
+#source-tree-items button:not(.primary):not(.nav-item) {
+    display: block;
+    width: calc(100% - 12px);
+    margin-left: 12px;
+    padding: 5px 8px;
+    border: 0;
+    background: transparent;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+#source-tree-items button:not(.primary):not(.nav-item):hover,
+#source-tree-items button[aria-pressed="true"]:not(.primary):not(.nav-item),
+#image-files-rows button[aria-pressed="true"] {
+    background: var(--accent-light);
+    color: var(--text-primary);
+}
+
+.evidence-registration {
+    margin-bottom: 16px;
+}
+
+.evidence-registration > summary {
+    width: fit-content;
+    margin: 0 0 10px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    background: var(--bg-panel);
+}
+
+.registration-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 12px;
+}
+
+#evidence .page-heading {
+    margin-bottom: 14px;
+}
+
+#evidence .panel {
+    margin-bottom: 12px;
+}
+
+#image-files-panel .table-container {
+    max-height: 35vh;
+    overflow: auto;
+}
+
+#image-files-panel thead {
+    position: sticky;
+    top: 0;
+    background: var(--bg-panel);
+    z-index: 1;
+}
+
+#image-files-rows td:first-child,
+#image-files-title,
+#evidence-preview-title {
+    overflow-wrap: anywhere;
+}
+
+.content-viewer {
+    min-height: 150px;
+}
+
+.content-viewer .panel-header {
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.viewer-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--action-gap);
+    flex-wrap: wrap;
+}
+
+.viewer-tools select {
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    min-height: var(--control-height);
+    padding: 4px 6px;
+}
+
+#evidence-preview-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 50vh;
+    overflow: auto;
+}
+
+.evidence-pdf-link {
+    color: var(--accent);
+}
+
+#evidence-preview-image-frame {
+    max-height: 62vh;
+    overflow: auto;
+    padding: 12px;
+    background: var(--bg-primary);
+}
+
+#evidence-preview-image {
+    display: block;
+    max-width: 100%;
+    max-height: 58vh;
+    object-fit: contain;
+}
+
+#evidence-preview-image[data-zoomed] {
+    max-width: none;
+    max-height: none;
+    image-rendering: pixelated;
+}
+
+@media (max-width: 700px) {
+    .source-tree {
+        max-height: 8rem;
+        margin: 6px 0 0;
+        padding: 4px 0 0;
+    }
+}
+
+.finding-form label {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.finding-form input,
+.finding-form textarea {
+    max-width: 900px;
+    padding: 8px;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font: inherit;
+}
+
+.finding-form textarea {
+    resize: vertical;
+}
+
+.saved-finding {
+    border-top: 1px solid var(--border);
+    padding: 16px 0;
+}
+
+.saved-finding p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.saved-finding h3 {
+    overflow-wrap: anywhere;
+}
+
+.saved-finding li,
+#finding-citations li {
+    margin: 4px 0;
+}

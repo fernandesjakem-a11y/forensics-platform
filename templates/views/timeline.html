@@ -1,0 +1,107 @@
+<section class="view" id="timeline">
+
+  <header class="page-heading timeline-heading">
+    <div><h1>Timeline</h1></div>
+    <button id="refresh-timeline">Refresh timeline</button>
+  </header>
+
+  <section class="panel timeline-query" aria-label="Timeline search">
+    <input id="timeline-search" type="search" aria-label="Search timeline"
+           placeholder="Search event messages, paths, and parsers">
+    <div class="timeline-filters">
+      <label>Evidence
+        <select id="timeline-evidence"><option value="">All evidence</option></select>
+      </label>
+      <label>Event type
+        <select id="timeline-filter"><option value="">All event types</option></select>
+      </label>
+      <label>From (UTC) <input id="timeline-from" type="date"></label>
+      <label>Through (UTC) <input id="timeline-through" type="date"></label>
+      <button id="clear-timeline-filters">Clear filters</button>
+    </div>
+    <details class="secondary-tools"><summary>Saved searches</summary>
+    <div class="timeline-saved">
+      <label for="timeline-saved-select">Load search</label>
+      <select id="timeline-saved-select"><option value="">Choose a search</option></select>
+      <button id="save-timeline-search">Save current search</button>
+      <button id="remove-timeline-search" disabled>Remove saved search</button>
+      <span id="timeline-saved-status" role="status"></span>
+    </div></details>
+  </section>
+
+  <details class="panel thread-panel">
+    <summary>Investigate connections with AI</summary>
+    <p class="muted">{% if cloud_ai %}Find connections sends the selected event metadata and record excerpts to OpenAI.{% else %}Choose the records local Ollama should compare.{% endif %} Each lead includes supporting events and a check you can perform.</p>
+    <label>Compare
+      <select id="thread-scope">
+        <option value="cited">Events selected with Cite</option>
+        <option value="page">First 12 events on this results page</option>
+      </select>
+    </label>
+    <div id="thread-sources" class="action-group" aria-label="Events to compare"></div>
+    <button id="compare-events" type="button" disabled>{{ 'Find connections with OpenAI' if cloud_ai else 'Find connections' }}</button>
+    <p id="thread-status" role="status"></p>
+    <div id="thread-results"></div>
+  </details>
+
+  <section class="panel timeline-activity" aria-labelledby="timeline-activity-title">
+    <header class="panel-header">
+      <h2 id="timeline-activity-title">Event activity</h2>
+      <button id="clear-timeline-dates" hidden>Clear date range</button>
+    </header>
+    <p id="timeline-activity-status" class="muted"></p>
+    <div id="timeline-activity-chart" aria-label="Event activity by UTC date"></div>
+    <div class="timeline-activity-axis" aria-hidden="true">
+      <span id="timeline-activity-start"></span><span id="timeline-activity-end"></span>
+    </div>
+  </section>
+
+  <div class="timeline-results-layout">
+    <section class="panel timeline-results" aria-labelledby="timeline-results-title">
+      <header class="panel-header">
+        <div>
+          <h2 id="timeline-results-title">Events</h2>
+          <p class="muted"><strong id="stat-visible-events">0</strong> matching of <span id="stat-events">—</span></p>
+        </div>
+        <label>Sort
+          <select id="timeline-order">
+            <option value="oldest">Oldest first</option>
+            <option value="newest">Newest first</option>
+          </select>
+        </label>
+      </header>
+      <p id="timeline-status" class="muted" role="status"></p>
+      <div class="table-container record-list">
+        <table class="timeline-table" role="table" aria-label="Timeline events">
+          <thead><tr>
+            <th scope="col">Time (UTC)</th>
+            <th scope="col">Event</th>
+            <th scope="col">Actions</th>
+          </tr></thead>
+          <tbody id="timeline-table-body"></tbody>
+        </table>
+      </div>
+      <div class="toolbar timeline-pagination" aria-label="Timeline pagination">
+        <button id="timeline-previous" disabled>Previous</button>
+        <span id="timeline-page"></span>
+        <button id="timeline-next" disabled>Next</button>
+      </div>
+    </section>
+
+    <aside class="panel" id="event-details-panel" hidden aria-labelledby="event-inspector-title">
+      <header class="panel-header">
+        <h2 id="event-inspector-title">Event details</h2>
+        <button id="close-event-details">Close</button>
+      </header>
+      <div class="event-inspector-actions">
+        <button id="event-details-fields-tab" aria-pressed="true">Fields</button>
+        <button id="event-details-raw-tab" aria-pressed="false">Raw JSON</button>
+        <button id="copy-event-link" type="button" disabled>Copy event link</button>
+      </div>
+      <p id="event-inspector-status" role="status"></p>
+      <dl id="event-details-fields"></dl>
+      <pre id="event-details" class="event-json" hidden></pre>
+    </aside>
+  </div>
+
+</section>

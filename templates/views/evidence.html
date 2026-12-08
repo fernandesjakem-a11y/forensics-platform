@@ -1,0 +1,160 @@
+<section class="view" id="evidence">
+
+  <header class="page-heading"><h1>Evidence</h1></header>
+
+  <details class="evidence-registration" id="evidence-registration">
+    <summary>Add evidence</summary>
+    <div class="registration-methods">
+      <article class="panel">
+
+        <div class="panel-header">
+          <h2>Upload a file</h2>
+        </div>
+
+        <label class="dropzone" for="evidence-file">
+          <input id="evidence-file" type="file" class="visually-hidden"
+                 aria-labelledby="browse-file-label" aria-describedby="upload-hint">
+          <span class="choose" id="browse-file-label">Choose evidence file</span>
+          <span class="muted">Logs, JSONL files, and individual artifacts</span>
+        </label>
+
+        <div
+          id="selection"
+          class="selection"
+          aria-live="polite"
+        >
+          No file selected.
+        </div>
+
+        <button class="primary" id="register-button">
+          Register file
+        </button>
+
+        <p class="hint" id="upload-hint">
+          Uploads up to 100 MiB are copied and hashed with SHA-256.
+          Use the path option for larger disk images.
+        </p>
+
+      </article>
+
+      <article class="panel">
+        <div class="panel-header"><h2>Register a disk image by path</h2></div>
+        <p class="muted" id="local-image-help">
+          Enter one path relative to <code>evidence/</code>, or one path per
+          line for raw segments ordered from <code>.001</code>. Registration
+          reads the original files in place. Processing raw segments requires
+          temporary disk space equal to the combined image size.
+        </p>
+        <form id="local-image-form">
+          <label for="local-image-paths">Image paths</label>
+          <textarea id="local-image-paths" rows="4" placeholder="case/working/image.img" required
+                    aria-describedby="local-image-help"></textarea>
+          <button class="primary" type="submit">Register image</button>
+          <p id="local-image-status" class="muted" role="status"></p>
+        </form>
+      </article>
+    </div>
+  </details>
+
+  <article class="panel evidence-inventory" id="evidence-inventory">
+
+    <div class="panel-header">
+      <h2>Evidence inventory</h2>
+
+      <button id="refresh-evidence">
+        Refresh inventory
+      </button>
+    </div>
+
+    <div class="toolbar">
+      <input id="evidence-search" type="search" aria-label="Filter evidence inventory"
+             placeholder="Filter by filename or hash">
+      <span id="evidence-inventory-status" role="status"></span>
+    </div>
+    <div class="table-container record-list">
+      <table role="table" aria-label="Evidence inventory">
+        <thead>
+          <tr>
+            <th scope="col">Filename</th>
+            <th scope="col">Size</th>
+            <th scope="col">Registered</th>
+            <th scope="col">Integrity</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="evidence-table-body">
+          <tr>
+            <td colspan="5">
+              Loading evidence inventory...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="hint">
+      Integrity verification recalculates the current
+      SHA-256 hash and compares it with the hash
+      recorded during registration.
+    </p>
+
+  </article>
+
+  <article class="panel" id="image-files-panel" hidden>
+    <div class="panel-header">
+      <h2 id="image-files-title">Files in image</h2>
+      <div class="inline-actions">
+        <button id="image-open-timeline">Timeline</button>
+        <button id="image-open-artifacts">Artifacts</button>
+        <button id="close-image-files">Inventory</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="image-file-search" type="search" aria-label="Search image paths"
+             placeholder="Search image paths">
+    </div>
+    <p id="image-files-status" role="status"></p>
+    <div class="table-container record-list">
+      <table role="table" aria-labelledby="image-files-title">
+        <thead><tr><th scope="col">Path in image</th><th scope="col">Size</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="image-files-rows"></tbody>
+      </table>
+    </div>
+    <div class="toolbar timeline-pagination">
+      <button id="image-files-prev" disabled>Previous</button>
+      <button id="image-files-next" disabled>Next</button>
+    </div>
+  </article>
+
+  <section class="panel content-viewer" id="evidence-preview" aria-labelledby="content-viewer-label">
+    <header class="panel-header">
+      <div>
+        <h2 id="content-viewer-label">File preview</h2>
+        <p class="muted" id="evidence-preview-title">Select a file to inspect.</p>
+      </div>
+      <div class="viewer-tools">
+        <label id="evidence-preview-zoom-control" hidden>
+          Zoom
+          <select id="evidence-preview-zoom">
+            <option value="fit">Fit</option>
+            <option value="1">100%</option>
+            <option value="2">200%</option>
+            <option value="4">400%</option>
+            <option value="8">800%</option>
+          </select>
+        </label>
+        <button id="preview-open-timeline" hidden>Timeline</button>
+        <button id="preview-open-artifacts" hidden>Artifacts</button>
+        <button id="close-evidence-preview" hidden>Close preview</button>
+      </div>
+    </header>
+    <p id="evidence-preview-status" role="status" hidden></p>
+    <a id="evidence-preview-pdf" class="evidence-pdf-link" target="_blank" rel="noopener noreferrer" hidden>Open PDF in new tab</a>
+    <div id="evidence-preview-image-frame" hidden>
+      <img id="evidence-preview-image" alt="Evidence file preview" hidden>
+    </div>
+    <pre id="evidence-preview-text" class="event-json" hidden></pre>
+  </section>
+
+</section>

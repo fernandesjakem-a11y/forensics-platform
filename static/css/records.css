@@ -1,0 +1,413 @@
+/* Record actions, pins, dialogs, and compact result panes. */
+
+/* Shared action groups */
+
+.action-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.action-group + .action-group {
+    margin-top: 6px;
+}
+
+.action-group button {
+    white-space: nowrap;
+}
+
+.action-group button:not(.primary):not(.nav-item) {
+    min-height: var(--row-control-height);
+    padding: 5px 9px;
+}
+
+.timeline-results td:last-child,
+#image-files-panel td:last-child {
+    vertical-align: top;
+}
+
+button.pin-action:not(.primary):not(.nav-item) {
+    min-width: 63px;
+}
+
+button.pin-action[aria-pressed="true"]:not(.primary):not(.nav-item) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-light);
+}
+
+button.citation-action[aria-pressed="true"]:not(.primary):not(.nav-item) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-light);
+}
+
+.app-notice {
+    display: flex;
+    align-items: center;
+    gap: var(--action-gap);
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    max-width: min(30rem, calc(100% - 32px));
+    z-index: 20;
+    margin: 0;
+    padding: 10px 14px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--success);
+    border-radius: 7px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+    overflow-wrap: anywhere;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.app-notice.is-visible {
+    opacity: 1;
+}
+
+.app-notice.is-visible:has(button:not([hidden])) {
+    pointer-events: auto;
+}
+
+.app-notice button {
+    flex: 0 0 auto;
+}
+
+.app-notice[data-tone="info"] {
+    border-left-color: var(--accent);
+}
+
+.app-notice[data-tone="warning"] {
+    border-left-color: var(--warning);
+}
+
+.app-notice[data-tone="error"] {
+    border-left-color: var(--danger);
+}
+
+.pinned-items {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.pinned-items > li + li {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.pin-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pin-item-header h2 {
+    margin: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.pinned-items .muted {
+    margin: 5px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.pin-note {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pin-note label {
+    display: grid;
+    flex: 1 1 240px;
+    gap: 4px;
+    min-width: 0;
+}
+
+.pin-note textarea {
+    width: 100%;
+    padding: 8px;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font: inherit;
+    resize: vertical;
+}
+
+#image-files-panel table,
+#artifacts .table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#image-files-panel th,
+#image-files-panel td,
+#artifacts .table-container th,
+#artifacts .table-container td {
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+#image-files-panel th,
+#artifacts .table-container th {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--bg-secondary);
+}
+
+#image-files-panel td,
+#artifacts .table-container td {
+    border-top: 1px solid var(--border);
+}
+
+#artifacts .table-container .action-group {
+    margin-top: 6px;
+}
+
+
+.source-references {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--action-gap) 14px;
+    margin-bottom: 12px;
+}
+
+.source-references:empty {
+    display: none;
+}
+
+.source-references .action-group + .action-group {
+    margin-top: 0;
+}
+
+#pin-dialog {
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 20px;
+    color: var(--text-primary);
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+#pin-dialog::backdrop {
+    background: rgb(0 0 0 / 68%);
+}
+
+#pin-dialog h2 {
+    margin-bottom: 6px;
+}
+
+#pin-dialog-source {
+    max-height: 5em;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+#pin-dialog-note {
+    display: block;
+    width: 100%;
+    margin: 4px 0 12px;
+    padding: 8px;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    resize: vertical;
+    font: inherit;
+}
+
+#pin-dialog-status {
+    color: #ffaaaa;
+}
+
+.dialog-actions {
+    justify-content: flex-end;
+    gap: var(--action-gap);
+}
+
+.dialog-actions button:not(.nav-item) {
+    min-height: var(--control-height);
+}
+
+.view .page-heading > button,
+.view .panel-header > button,
+.viewer-tools button,
+.topbar-actions button,
+.timeline-saved button {
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .view .page-heading > button {
+        align-self: flex-start;
+    }
+}
+
+.citation-list {
+    list-style: none;
+    padding: 0;
+}
+
+.citation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-secondary);
+}
+
+.citation-list .citation-item + .citation-item {
+    margin-top: 6px;
+}
+
+.citation-info {
+    display: grid;
+    flex: 1 1 240px;
+    min-width: 0;
+    gap: 3px;
+    overflow-wrap: anywhere;
+}
+
+.citation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: 12px;
+}
+
+.citation-type {
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--accent);
+}
+
+.record-list {
+    container: records / inline-size;
+}
+
+/* Narrow result panes keep row actions beside the record, including when
+   the timeline inspector takes part of the available desktop width. */
+@container records (max-width: 46.25rem) {
+    .record-list table,
+    .record-list tbody {
+        display: block;
+        min-width: 0;
+    }
+
+    .record-list thead,
+    #image-files-panel .record-list thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .record-list tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+        padding: 12px;
+    }
+
+    .record-list tr + tr {
+        border-top: 1px solid var(--border);
+    }
+
+    :is(#evidence, #timeline, #artifacts) .record-list tbody td {
+        display: block;
+        min-width: 0;
+        width: auto;
+        padding: 0;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+
+    #evidence-inventory .record-list tr {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        gap: 8px 12px;
+    }
+
+    #evidence-inventory tr > :first-child,
+    #evidence-inventory tr > :last-child {
+        grid-column: 1 / -1;
+    }
+
+    .record-list td::before {
+        display: block;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    #evidence-inventory td:nth-child(2)::before,
+    #image-files-panel td:nth-child(2)::before { content: "Size" / ""; }
+    #evidence-inventory td:nth-child(3)::before { content: "Registered" / ""; }
+    #evidence-inventory td:nth-child(4)::before { content: "Integrity" / ""; }
+    .timeline-table td:first-child::before { content: "Time (UTC)" / ""; }
+    #artifact-rows td:nth-child(2)::before { content: "Parsed fields" / ""; }
+    #artifact-rows td:nth-child(3)::before { content: "Reference" / ""; }
+
+    #evidence-inventory td:first-child,
+    #image-files-panel td:first-child,
+    #artifact-rows td:first-child {
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+
+@media (max-width: 345px) {
+    .sidebar nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button,
+    .nav-item,
+    .dropzone {
+        transition: none;
+    }
+
+    .primary:active:not(:disabled) {
+        transform: none;
+    }
+}
+
+@media print {
+    #reports .citation-item {
+        background: white;
+        color: black;
+        border-color: #aaa;
+    }
+
+    #reports .citation-type {
+        color: black;
+        border-color: #aaa;
+    }
+
+    #reports .citation-actions {
+        display: none;
+    }
+}
